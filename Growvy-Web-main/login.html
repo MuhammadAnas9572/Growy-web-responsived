@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growvy Login</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f0f0;
+    }
+
+    .form-container {
+      max-width: 400px;
+      background: #fff;
+      margin: 80px auto;
+      padding: 30px 30px 60px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-container label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .form-container .btn {
+      width: 100%;
+      padding: 12px;
+      background-color: green;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .create-account-link {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .create-account-link a {
+      color: green;
+      text-decoration: none;
+    }
+
+    .create-account-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  
+  
+  <div class="eye-container">
+    <div class="eye">
+      <div class="pupil"></div>
+    </div>
+    <div class="eye">
+      <div class="pupil"></div>
+    </div>
+  </div>
+  
+  
+  <div class="form-container">
+    <h2>Login to Growvy</h2>
+    <form action="profile.html">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="create-account-link">
+      <p>New to Growvy? <a href="signup.html">Create New Account</a></p>
+    </div>
+  </div>
+
+ <script>
+   document.addEventListener("mousemove", function (e) {
+    const eyes = document.querySelectorAll(".eye");
+    eyes.forEach((eye) => {
+      const pupil = eye.querySelector(".pupil");
+      const eyeRect = eye.getBoundingClientRect();
+      const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+      const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+
+      const deltaX = e.clientX - eyeCenterX;
+      const deltaY = e.clientY - eyeCenterY;
+
+      const distance = Math.min(20, Math.hypot(deltaX, deltaY));
+      const angle = Math.atan2(deltaY, deltaX);
+
+      const pupilX = distance * Math.cos(angle);
+      const pupilY = distance * Math.sin(angle);
+
+      pupil.style.left = 25 + pupilX + "px";
+      pupil.style.top = 25 + pupilY + "px";
+    });
+  });
+ </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

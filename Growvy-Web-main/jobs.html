@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Growvy - Jobs</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .apply-form-container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .apply-form-container h2 {
+      text-align: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .apply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .apply-form input,
+    .apply-form select,
+    .apply-form textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .apply-form button {
+      padding: 12px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .apply-form button:hover {
+      background-color: darkgreen;
+    }
+
+    .job-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      padding: 15px;
+      background: #f0f0f0;
+      border-radius: 6px;
+    }
+
+    .apply-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 15px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">Growvy</h1>
+            <button class="mobile-menu-toggle">☰</button>
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="jobs.html" class="nav-link active">Jobs</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="success.html" class="nav-link">Success</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Jobs Header -->
+    <section class="hero small-hero">
+      <div class="container">
+        <h1>Jobs</h1>
+        <p class="tagline">
+          "Join our team and shape the future — explore exciting career opportunities today!"
+        </p>
+      </div>
+    </section>
+
+    <!-- Job Categories -->
+    <section class="job-categories">
+      <div class="container">
+        <div class="category-box">Tech</div>
+        <div class="category-box">Marketing &amp; Sales</div>
+        <div class="category-box">Management</div>
+        <div class="category-box">Accounts &amp; Finance</div>
+        <div class="category-box">Human Resource</div>
+        <div class="category-box">Customer Service</div>
+      </div>
+    </section>
+
+    <!-- Job Seeker Call-to-Action -->
+    <section class="cta-jobseeker">
+      <div class="container">
+        <p>
+          “Build your profile, get noticed by top employers, and access exclusive job opportunities tailored to your skills. Your next career move starts here!”
+        </p>
+        <a href="login.html" class="btn">Sign In</a>
+        <p>Join Growvy’s 50M+ Job Seeker Community &amp; Get Hired Faster!</p>
+      </div>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="job-listings">
+      <div class="container">
+        <div class="job-item"><span>Business Developer</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Human Resource Manager</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Software Engineer</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Web Developer</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Graphic Designer / UI/UX</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>SEO Expert</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Floor Manager</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Sales Representative</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Data Entry Operator</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Delivery Man</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Urdu / English Call Center Agent</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Morning Shift Jobs for Females</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+        <div class="job-item"><span>Accountant</span> <a href="#apply-form" class="apply-btn">Apply Now</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Job Apply Form -->
+  <div id="apply-form" class="apply-form-container">
+    <h2 id="applyTitle">Apply for Job</h2>
+    <form class="apply-form">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email Address" required />
+      <input type="tel" placeholder="Phone Number" />
+      <select required>
+        <option value="">Experience Level</option>
+        <option value="fresher">Fresher</option>
+        <option value="junior">1–3 Years</option>
+        <option value="senior">3+ Years</option>
+      </select>
+      <textarea rows="5" placeholder="Cover Letter / Message"></textarea>
+      <input type="file" accept=".pdf,.doc,.docx" />
+      <button type="submit">Submit Application</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Growvy. All rights reserved.</p>
+      <nav class="footer-nav">
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Plans &amp; Pricing</a>
+        <a href="pricing.html#business">Business Solutions</a>
+        <a href="success.html">Success Stories</a>
+        <a href="jobs.html">Jobs</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ✅ JS for Apply Form Functionality -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const applyButtons = document.querySelectorAll(".apply-btn");
+      const form = document.getElementById("apply-form");
+      const title = document.getElementById("applyTitle");
+
+      applyButtons.forEach(button => {
+        button.addEventListener("click", function (e) {
+          e.preventDefault();
+          const jobItem = this.closest(".job-item");
+          const jobTitle = jobItem.querySelector("span").textContent;
+          title.textContent = `Apply for ${jobTitle}`;
+          form.style.display = "block";
+          form.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

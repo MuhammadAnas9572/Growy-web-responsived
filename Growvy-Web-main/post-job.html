@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Post a Job | Growvy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: green;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: green;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Post a New Job</h2>
+    <form onsubmit="postJob(event)">
+      <input type="text" id="company" placeholder="Company Name" required />
+      <input type="text" id="jobTitle" placeholder="Job Title" required />
+      <textarea id="description" placeholder="Job Description" required></textarea>
+      <input type="text" id="salary" placeholder="Salary Range" />
+      <input type="text" id="location" placeholder="Job Location" />
+      <select id="type">
+        <option value="Full-time">Full-time</option>
+        <option value="Part-time">Part-time</option>
+        <option value="Contract">Contract</option>
+      </select>
+      <button type="submit">Post Job</button>
+    </form>
+  </div>
+
+  <script>
+    function postJob(e) {
+      e.preventDefault();
+
+      const job = {
+        company: document.getElementById("company").value,
+        title: document.getElementById("jobTitle").value,
+        description: document.getElementById("description").value,
+        salary: document.getElementById("salary").value,
+        location: document.getElementById("location").value,
+        type: document.getElementById("type").value,
+      };
+
+      let jobs = JSON.parse(localStorage.getItem("jobList")) || [];
+      jobs.push(job);
+      localStorage.setItem("jobList", JSON.stringify(jobs));
+
+      alert("✅ Job posted successfully!");
+      window.location.href = "jobs.html"; // Redirect to job listings
+    }
+  </script>
+</body>
+</html>
